@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr" data-title-fr="Actionneur électromécanique d&#x27;aileron | Justin Amen N&#x27;GBLOGNI" data-title-en="Electromechanical aileron actuator | Justin Amen N&#x27;GBLOGNI">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Actionneur électromécanique d'aileron | Justin Amen N'GBLOGNI</title>
+  <meta name="description" content="Conception d'un actionneur électromécanique d'aileron : mécanisme à quatre barres, intégration 3DEXPERIENCE et simulation Dymola. ISAE-Supméca 2026" />
+
+  <link rel="canonical" href="https://justinamenngblogni.github.io/assets/projects/aileron.html" />
+  <meta name="author" content="Justin Amen N'GBLOGNI" />
+  <meta name="theme-color" content="#0d1117" />
+
+  <!-- Icône du site (onglet du navigateur) -->
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
+
+  <!-- Aperçu de partage (LinkedIn, WhatsApp, e-mail...) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Justin Amen N'GBLOGNI" />
+  <meta property="og:url" content="https://justinamenngblogni.github.io/assets/projects/aileron.html" />
+  <meta property="og:title" content="Electromechanical Aileron Actuator: Kinematics &amp; CAD Integration | Justin Amen N&#x27;GBLOGNI" />
+  <meta property="og:description" content="Spatial four-bar linkage driven by a brushless gearmotor, packaged inside a wing: ±30° travel, 2.97 kg, 3DEXPERIENCE and Dymola. ISAE-Supméca, 2026." />
+  <meta property="og:image" content="https://justinamenngblogni.github.io/assets/images/og/og-aileron.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="3D model of the aileron actuator inside the transparent wing" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script src="../js/subpage.js"></script>
+
+  <style>
+    body { background: var(--paper); }
+    .proj-page { padding: clamp(80px, 10vw, 120px) 0 100px; }
+
+    .proj-page__back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+      text-decoration: none; margin-bottom: 48px; transition: color .2s;
+    }
+    .proj-page__back:hover { color: var(--accent); }
+
+    .proj-page__num { font-family: var(--font-mono); font-size: 13px; color: var(--accent); letter-spacing: .08em; margin-bottom: 8px; }
+
+    .proj-page__title {
+      font-family: var(--font-display); font-size: clamp(28px, 5vw, 52px);
+      font-weight: 500; color: var(--ink); margin: 0 0 20px; line-height: 1.15;
+    }
+
+    .proj-page__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+    .proj-page__tag {
+      font-family: var(--font-mono); font-size: 12px; padding: 4px 10px;
+      border: 1px solid var(--line); border-radius: 3px; color: var(--muted);
+    }
+
+    .proj-page__meta-row {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      margin-bottom: 56px;
+    }
+    .proj-page__meta-item { display: flex; flex-direction: column; gap: 5px; }
+    .proj-page__meta-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .proj-page__meta-value { font-size: 14px; font-weight: 500; color: var(--ink); }
+
+    .proj-page__section { margin-bottom: 56px; }
+    .proj-page__section-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; margin-bottom: 20px; color: var(--ink); }
+
+    .proj-page__body p { font-size: 16px; line-height: 1.8; color: var(--muted); margin-bottom: 16px; }
+
+    .proj-page__gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .proj-page__img-wrap {
+      background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px;
+      overflow: hidden; aspect-ratio: 16/10;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .proj-page__img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .proj-page__img-placeholder { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: center; padding: 16px; }
+
+    .proj-page__results { list-style: none; padding: 0; margin: 0; }
+    .proj-page__results li {
+      font-size: 15px; line-height: 1.65; color: var(--muted);
+      padding: 12px 0 12px 24px; border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .proj-page__results li:first-child { border-top: 1px solid var(--line); }
+    .proj-page__results li::before {
+      content: "→"; position: absolute; left: 0; top: 13px;
+      color: var(--accent); font-family: var(--font-mono); font-size: 12px;
+    }
+
+    .proj-page__stack { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .proj-page__stack li {
+      font-family: var(--font-mono); font-size: 12px;
+      padding: 5px 12px; background: var(--paper-2); border: 1px solid var(--line);
+    }
+
+    .proj-page__org-logo { height: 28px; width: auto; max-width: 140px; object-fit: contain; opacity: 0.8; margin-bottom: 0; align-self: flex-start; }
+
+    .proj-page__video-wrap {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .proj-page__video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .proj-page__video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .proj-page__body strong { color: var(--ink); font-weight: 600; }
+    .proj-page__figure { margin: 24px 0 32px; }
+    .proj-page__figure img, .proj-page__figure video {
+      display: block; width: 100%; height: auto; background: #fff;
+      border: 1px solid var(--line); border-radius: 4px;
+    }
+    .proj-page__figure--narrow { max-width: 680px; }
+    .proj-page__figure figcaption { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 10px; }
+    .proj-page__table-wrap { overflow-x: auto; margin: 8px 0 16px; }
+    .proj-page__table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .proj-page__table th, .proj-page__table td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+    .proj-page__table th { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+    .proj-page__table td:first-child { color: var(--ink); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <main class="proj-page">
+    <div class="container">
+
+      <div class="proj-page__topbar">
+        <a href="../../index.html#projects" class="proj-page__back"><span data-lang="fr">← Retour au portfolio</span><span data-lang="en">← Back to portfolio</span></a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-switch="fr" class="lang-switch__btn">FR</button>
+          <span class="lang-switch__divider" aria-hidden="true">·</span>
+          <button type="button" data-lang-switch="en" class="lang-switch__btn">EN</button>
+        </div>
+      </div>
+
+      <p class="proj-page__num">P / 05</p>
+      <h1 class="proj-page__title">
+        <span data-lang="fr">Actionneur électromécanique<br>d'aileron</span>
+        <span data-lang="en">Electromechanical<br>aileron actuator</span>
+      </h1>
+
+      <div class="proj-page__tags">
+        <span class="proj-page__tag"><span data-lang="fr">Mécatronique</span><span data-lang="en">Mechatronics</span></span>
+        <span class="proj-page__tag"><span data-lang="fr">Cinématique spatiale</span><span data-lang="en">Spatial kinematics</span></span>
+        <span class="proj-page__tag"><span data-lang="fr">CAO 3DEXPERIENCE</span><span data-lang="en">3DEXPERIENCE CAD</span></span>
+        <span class="proj-page__tag">Modelica / Dymola</span>
+        <span class="proj-page__tag"><span data-lang="fr">Aéronautique</span><span data-lang="en">Aerospace</span></span>
+      </div>
+
+      <div class="proj-page__meta-row">
+        <div class="proj-page__meta-item">
+          <span class="proj-page__meta-label"><span data-lang="fr">Contexte</span><span data-lang="en">Context</span></span>
+          <span class="proj-page__meta-value"><span data-lang="fr">Projet académique · ISAE-Supméca</span><span data-lang="en">Academic project · ISAE-Supméca</span></span>
+        </div>
+        <div class="proj-page__meta-item">
+          <span class="proj-page__meta-label"><span data-lang="fr">Période</span><span data-lang="en">Period</span></span>
+          <span class="proj-page__meta-value"><span data-lang="fr">2026 · Semestre 9</span><span data-lang="en">2026 · Semester 9</span></span>
+        </div>
+        <div class="proj-page__meta-item">
+          <span class="proj-page__meta-label"><span data-lang="fr">Rôle</span><span data-lang="en">Role</span></span>
+          <span class="proj-page__meta-value"><span data-lang="fr">Cinématique et intégration 3D · équipe de 3</span><span data-lang="en">Kinematics and 3D integration · team of 3</span></span>
+        </div>
+        <div class="proj-page__meta-item">
+          <span class="proj-page__meta-label">Organisation</span>
+          <img class="proj-page__org-logo" src="../images/logos/isae-supmeca.png" alt="ISAE-Supméca" />
+        </div>
+      </div>
+
+      <div class="proj-page__section proj-page__body">
+        <h2 class="proj-page__section-title"><span data-lang="fr">Le contexte</span><span data-lang="en">The context</span></h2>
+        <p data-lang="fr">Sur un avion plus électrique, des moteurs remplacent une partie des circuits hydrauliques. Notre sujet : concevoir l'actionneur électrique qui oriente un <strong>aileron</strong>, la surface mobile qui fait rouler l'avion.</p>
+        <p data-lang="en">On a more electric aircraft, motors replace part of the hydraulic circuits. Our assignment was to design the electric actuator that moves an <strong>aileron</strong>, the control surface that makes the aircraft roll.</p>
+        <p data-lang="fr">Le cahier des charges demande ±30° de débattement sous 90 N·m, en moins de 0,5 s, avec moins de 5 kg et 500 W. L'aile et l'aileron étaient fournis en 3D. L'actionneur devait tenir dans l'aile, où la hauteur libre n'est que de <strong>104 mm</strong> à l'endroit de la manivelle.</p>
+        <p data-lang="en">The specification asks for ±30° of travel under 90 N·m, in less than 0.5 s, within 5 kg and 500 W. The wing and aileron were supplied as 3D models. The actuator had to fit inside the wing, where the clear height is only <strong>104 mm</strong> at the crank.</p>
+        <figure class="proj-page__figure">
+          <img src="../images/projects/aileron/aile-transparente.jpg" width="1400" height="863" alt="Maquette 3D de l'aile en transparence avec l'actionneur à l'intérieur" loading="lazy" />
+          <figcaption><span data-lang="fr">L'actionneur dans l'aile gauche, peau en transparence. Seules la bielle et la chape sortent du profil.</span><span data-lang="en">The actuator inside the left wing, skin shown transparent. Only the connecting rod and the clevis leave the airfoil.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="proj-page__section proj-page__body">
+        <h2 class="proj-page__section-title"><span data-lang="fr">Le mécanisme</span><span data-lang="en">The mechanism</span></h2>
+        <p data-lang="fr">Un moteur sans balais (232 W) entraîne un réducteur 20:1, puis une roue et vis sans fin 5:1. Elles font tourner une manivelle, qui pousse l'aileron par une bielle à deux rotules. C'est un <strong>mécanisme à quatre barres dans l'espace</strong> : l'axe de la manivelle et la charnière de l'aileron sont presque perpendiculaires.</p>
+        <p data-lang="en">A 232 W brushless motor drives a 20:1 gearhead, then a 5:1 worm gear. They turn a crank, which pushes the aileron through a rod with a ball joint at each end. It is a <strong>spatial four-bar linkage</strong>: the crank axis and the aileron hinge are almost perpendicular.</p>
+        <figure class="proj-page__figure">
+          <img src="../images/projects/aileron/actionneur.jpg" width="1400" height="644" alt="Actionneur légendé : moteur, réducteur, accouplement, roue et vis, manivelle et support" loading="lazy" />
+          <figcaption><span data-lang="fr">L'actionneur sans l'aile : moteur et réducteur couchés à droite, roue et vis au centre, manivelle à gauche.</span><span data-lang="en">The actuator without the wing: motor and gearhead lying on the right, worm gear in the centre, crank on the left (labels in French).</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="proj-page__section proj-page__body">
+        <h2 class="proj-page__section-title"><span data-lang="fr">La cinématique</span><span data-lang="en">Kinematics</span></h2>
+        <p data-lang="fr">Pour chaque angle de manivelle, la loi de mouvement vient de la fermeture exacte de la boucle, calculée sur les points de la maquette. La course demandée est atteinte, sans point de blocage, mais la loi <strong>n'est pas linéaire</strong> : la manivelle tourne de 30,1° pour aller à −30° et de 39,5° pour aller à +30°.</p>
+        <p data-lang="en">For each crank angle, the motion law comes from the exact closure of the loop, computed from the points of the 3D model. The required travel is reached with no singular position, but the law is <strong>not linear</strong>: the crank turns 30.1° to reach −30° and 39.5° to reach +30°.</p>
+        <p data-lang="fr">Cette loi donne aussi l'effort : pour tenir 90 N·m sur l'aileron, il faut jusqu'à <strong>101 N·m sur la manivelle</strong>, à −30°.</p>
+        <p data-lang="en">The same law gives the load: holding 90 N·m at the aileron takes up to <strong>101 N·m at the crank</strong>, at −30°.</p>
+        <figure class="proj-page__figure">
+          <img src="../images/projects/aileron/loi-entree-sortie.jpg" width="1400" height="407" alt="Courbes de la loi entrée-sortie, du rapport de vitesse et de l'angle de transmission" loading="lazy" />
+          <figcaption><span data-lang="fr">Angle d'aileron, rapport de vitesse et angles de transmission en fonction de l'angle de manivelle.</span><span data-lang="en">Aileron angle, speed ratio and transmission angles against crank angle (labels in French).</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="proj-page__section proj-page__body">
+        <h2 class="proj-page__section-title"><span data-lang="fr">L'intégration dans l'aile</span><span data-lang="en">Packaging inside the wing</span></h2>
+        <p data-lang="fr">Les réducteurs à renvoi d'angle envisagés au départ demandaient plus de 150 mm de hauteur avec la manivelle. J'ai donc couché le moteur et le réducteur le long de l'envergure, et la <strong>roue et vis fait le renvoi à 90°</strong>.</p>
+        <p data-lang="en">The right-angle gearheads we first considered needed more than 150 mm of height with the crank. I laid the motor and gearhead along the span instead, and the <strong>worm gear makes the 90° turn</strong>.</p>
+        <ul class="proj-page__results" style="margin-bottom:16px;" data-lang="fr">
+          <li><strong>48 pièces assemblées</strong>, dont neuf modèles dessinés pour le projet : manivelle, bielle, support, chape, arbres et entretoises.</li>
+          <li><strong>Collisions contrôlées sur toute la course</strong>, par un script qui mesure les distances entre pièces dans une quinzaine de positions. Il a révélé des chocs : le bout de la manivelle a été arrondi et la chape redessinée. Il reste un contact d'environ 3 mm entre la bielle et la chape, à dégager.</li>
+          <li><strong>0,65 mm de jeu minimal</strong> entre les pièces mobiles de l'actionneur et l'aile.</li>
+        </ul>
+        <ul class="proj-page__results" style="margin-bottom:16px;" data-lang="en">
+          <li><strong>48 parts in the assembly</strong>, including nine models drawn for the project: crank, rod, bracket, clevis, shafts and spacers.</li>
+          <li><strong>Collisions checked over the full travel</strong>, with a script measuring the distances between parts in about fifteen positions. It revealed clashes: the crank tip was rounded and the clevis redesigned. One clash of about 3 mm between the rod and the clevis still has to be cleared.</li>
+          <li><strong>0.65 mm minimum clearance</strong> between the actuator's moving parts and the wing.</li>
+        </ul>
+        <figure class="proj-page__figure proj-page__figure--narrow">
+          <img src="../images/projects/aileron/vue-dessous.jpg" width="1150" height="1000" alt="Vue de dessous : la bielle sort par une fente de l'aile et rejoint l'aileron" loading="lazy" />
+          <figcaption><span data-lang="fr">Vue de dessous : la bielle sort par une fente de l'aile et rejoint la chape fixée sous l'aileron.</span><span data-lang="en">View from below: the rod leaves through a slot in the wing and joins the clevis under the aileron.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="proj-page__section proj-page__body">
+        <h2 class="proj-page__section-title"><span data-lang="fr">Le mécanisme en mouvement</span><span data-lang="en">The mechanism in motion</span></h2>
+        <figure class="proj-page__figure">
+          <video controls muted playsinline preload="none" width="1280" height="720" poster="../images/projects/aileron/video-apercu.jpg" aria-label="Mouvement de l'aileron de -30° à +30° / Aileron moving from -30° to +30°">
+            <source src="../images/projects/aileron/mecanisme-aileron.mp4" type="video/mp4" />
+          </video>
+          <figcaption><span data-lang="fr">Débattement complet de −30° à +30°, puis retour (24 s, sans son).</span><span data-lang="en">Full travel from −30° to +30° and back (24 s, no sound, captions in French).</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="proj-page__section proj-page__body">
+        <h2 class="proj-page__section-title"><span data-lang="fr">La simulation</span><span data-lang="en">Simulation</span></h2>
+        <p data-lang="fr">L'équipe a modélisé le moteur, la transmission, l'aileron, l'effort de l'air et un correcteur PID sous Dymola. Trois moteurs ont été comparés. Tous répondent en <strong>0,13 à 0,14 s</strong> en moyenne, pour 0,5 s autorisée.</p>
+        <p data-lang="en">The team modelled the motor, the transmission, the aileron, the air load and a PID controller in Dymola. Three motors were compared. All respond in <strong>0.13 to 0.14 s</strong> on average, against 0.5 s allowed.</p>
+        <p data-lang="fr">Ce modèle reste simplifié : ses bras sont égaux, son rapport de réduction est de 300 contre 100 dans la maquette, et l'effort de l'air y pousse toujours du même côté. Ces temps devront être recalculés avec la géométrie finale.</p>
+        <p data-lang="en">The model is still simplified: its arms are equal, its reduction ratio is 300 against 100 in the 3D model, and the air load always pushes the same way. These times will have to be recomputed with the final geometry.</p>
+        <figure class="proj-page__figure proj-page__figure--narrow">
+          <img src="../images/projects/aileron/modele-dymola.jpg" width="895" height="802" alt="Schéma du modèle Dymola : consigne, asservissement, moteur, mécanique et effort aérodynamique" loading="lazy" />
+          <figcaption><span data-lang="fr">Le modèle Dymola : consigne, asservissement, moteur, mécanique et effort de l'air.</span><span data-lang="en">The Dymola model: setpoint, control loop, motor, mechanics and air load (labels in French).</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="proj-page__section proj-page__body">
+        <h2 class="proj-page__section-title"><span data-lang="fr">Bilan face au cahier des charges</span><span data-lang="en">Results against the specification</span></h2>
+        <div class="proj-page__table-wrap">
+        <table class="proj-page__table">
+          <thead><tr><th scope="col"><span data-lang="fr">Critère</span><span data-lang="en">Criterion</span></th><th scope="col"><span data-lang="fr">Demandé</span><span data-lang="en">Required</span></th><th scope="col"><span data-lang="fr">Obtenu</span><span data-lang="en">Achieved</span></th><th scope="col"><span data-lang="fr">Bilan</span><span data-lang="en">Status</span></th></tr></thead>
+          <tbody>
+            <tr><td><span data-lang="fr">Débattement</span><span data-lang="en">Travel</span></td><td>±30°</td><td><span data-lang="fr">±30° (maquette)</span><span data-lang="en">±30° (3D model)</span></td><td><span data-lang="fr">Tenu</span><span data-lang="en">Met</span></td></tr>
+            <tr><td><span data-lang="fr">Masse</span><span data-lang="en">Mass</span></td><td>&lt; 5 kg</td><td><span data-lang="fr">2,97 kg, avant renforcement</span><span data-lang="en">2.97 kg, before strengthening</span></td><td><span data-lang="fr">Tenu</span><span data-lang="en">Met</span></td></tr>
+            <tr><td><span data-lang="fr">Temps de réponse</span><span data-lang="en">Response time</span></td><td><span data-lang="fr">&lt; 0,5 s</span><span data-lang="en">&lt; 0.5 s</span></td><td><span data-lang="fr">0,135 s (modèle simplifié)</span><span data-lang="en">0.135 s (simplified model)</span></td><td><span data-lang="fr">Tenu en simulation</span><span data-lang="en">Met in simulation</span></td></tr>
+            <tr><td><span data-lang="fr">Erreur statique</span><span data-lang="en">Static error</span></td><td><span data-lang="fr">&lt; 3 %</span><span data-lang="en">&lt; 3%</span></td><td><span data-lang="fr">environ 0 % (modèle simplifié)</span><span data-lang="en">about 0% (simplified model)</span></td><td><span data-lang="fr">Tenu en simulation</span><span data-lang="en">Met in simulation</span></td></tr>
+            <tr><td><span data-lang="fr">Couple à la manivelle</span><span data-lang="en">Crank torque</span></td><td>101 N·m</td><td><span data-lang="fr">10,6 N·m admis par la roue</span><span data-lang="en">10.6 N·m allowed by the worm wheel</span></td><td><span data-lang="fr">Non tenu</span><span data-lang="en">Not met</span></td></tr>
+            <tr><td><span data-lang="fr">Puissance</span><span data-lang="en">Power</span></td><td>&lt; 500 W</td><td><span data-lang="fr">pics de plus de 2 kW, sans limiteur de courant</span><span data-lang="en">peaks above 2 kW, no current limiter</span></td><td><span data-lang="fr">Non tenu</span><span data-lang="en">Not met</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p data-lang="fr">La transmission tient dans l'aile et donne le bon mouvement, mais la roue et vis et le réducteur sont <strong>trop faibles pour le couple demandé</strong>. Avec un rapport total de 100, le moteur manque aussi de couple : il lui faudrait au moins 1 N·m, pour 0,19 N·m en continu. La suite demande donc un rapport plus élevé, un réducteur plus robuste et une roue et vis plus grosse, placée plus en avant dans l'aile, là où la hauteur libre atteint environ 140 mm. Il faudra aussi limiter le courant dans la simulation.</p>
+        <p data-lang="en">The transmission fits inside the wing and produces the right motion, but the worm gear and the gearhead are <strong>too weak for the required torque</strong>. With an overall ratio of 100, the motor also lacks torque: it would need at least 1 N·m, against 0.19 N·m continuous. The next version therefore needs a higher ratio, a stronger gearhead and a larger worm gear, placed further forward in the wing, where the clear height reaches about 140 mm. The simulation also needs a current limit.</p>
+      </div>
+
+      <div class="proj-page__section">
+        <h2 class="proj-page__section-title">Technologies</h2>
+        <ul class="proj-page__stack">
+          <li>3DEXPERIENCE</li>
+          <li>Mechanical Systems Design</li>
+          <li>Modelica / Dymola</li>
+          <li>Python</li>
+          <li>STEP AP242</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
