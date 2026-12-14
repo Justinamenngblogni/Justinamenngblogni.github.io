@@ -42,7 +42,7 @@ const TRANSLATIONS = {
     },
     projects: {
       heading: "Projets sélectionnés",
-      sub: "Quatre projets représentatifs de mon travail en robotique, IA et conception mécatronique.",
+      sub: "Cinq projets représentatifs de mon travail en robotique, IA et conception mécatronique.",
       cta_github: "Code GitHub →",
       cta_details: "En savoir plus →",
       polito: {
@@ -77,6 +77,14 @@ const TRANSLATIONS = {
         r1: "Un diable du commerce remplace le chariot sur mesure, pour qu'une seule personne puisse déplacer la machine.",
         r2: "Deux moteurs au lieu de quatre : la répartition du tuyau est entraînée mécaniquement par l'axe principal.",
         r3: "Électronique simplifiée : une carte ESP32 remplace tout un réseau CAN."
+      },
+      aileron: {
+        context: "Projet académique · ISAE-Supméca",
+        title: "Actionneur électromécanique d'aileron",
+        desc: "Un moteur électrique oriente l'aileron d'un avion par une manivelle et une bielle, le tout logé dans l'épaisseur de l'aile. Dans une équipe de trois, je me suis occupé de la cinématique et de l'intégration 3D.",
+        r1: "Débattement de ±30° atteint, avec une loi de mouvement calculée sur la géométrie exacte de la maquette.",
+        r2: "Moteur, réducteur, roue et vis et manivelle logés là où l'aile n'offre que 104 mm de hauteur.",
+        r3: "2,97 kg pour 5 kg autorisés. Reste à renforcer la transmission, trop faible pour le couple demandé."
       }
     },
     skills: {
@@ -198,7 +206,7 @@ const TRANSLATIONS = {
     },
     projects: {
       heading: "Selected work",
-      sub: "Four projects that best represent my work across robotics, AI and mechatronic design.",
+      sub: "Five projects that best represent my work across robotics, AI and mechatronic design.",
       cta_github: "GitHub code →",
       cta_details: "Learn more →",
       polito: {
@@ -233,6 +241,14 @@ const TRANSLATIONS = {
         r1: "An off-the-shelf hand truck replaces the custom cart, so a single person can move the machine.",
         r2: "Two motors instead of four: the hose guide is driven mechanically by the main shaft.",
         r3: "Simpler electronics: one ESP32 board replaces an entire CAN network."
+      },
+      aileron: {
+        context: "Academic project · ISAE-Supméca",
+        title: "Electromechanical aileron actuator",
+        desc: "An electric motor moves an aircraft aileron through a crank and a connecting rod, all packaged within the thickness of the wing. In a team of three, I handled the kinematics and the 3D integration.",
+        r1: "±30° travel reached, with a motion law computed from the exact geometry of the 3D model.",
+        r2: "Motor, gearhead, worm gear and crank packaged where the wing offers only 104 mm of height.",
+        r3: "2.97 kg against 5 kg allowed. The transmission still needs strengthening: it is too weak for the required torque."
       }
     },
     skills: {
